@@ -1,0 +1,234 @@
+[
+  {
+    "id": "S1",
+    "category": "RAG - kebijakan cuti",
+    "query": "Berapa jatah cuti tahunan untuk karyawan tetap?",
+    "expected_intent": "faq",
+    "http_status": 200,
+    "elapsed_s": 5.0,
+    "routed_correctly": true,
+    "response": {
+      "status": "success",
+      "intent": "faq",
+      "data": "Karyawan tetap mendapat jatah 12 hari cuti tahunan yang dapat diambil setelah masa kerja minimal 3 bulan.",
+      "metadata": {
+        "route": "rag",
+        "router_method": "llm",
+        "sources": [
+          {
+            "faq_id": 1,
+            "question": "Berapa jatah cuti tahunan karyawan tetap?",
+            "score": 0.8208
+          },
+          {
+            "faq_id": 7,
+            "question": "Apakah cuti bersama/libur nasional mengurangi jatah cuti tahunan?",
+            "score": 0.7268
+          },
+          {
+            "faq_id": 3,
+            "question": "Apakah cuti yang tidak terpakai bisa dibawa ke tahun berikutnya?",
+            "score": 0.724
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "S2",
+    "category": "RAG - reset password VPN",
+    "query": "Bagaimana cara reset password VPN kalau akun saya terkunci?",
+    "expected_intent": "faq",
+    "http_status": 200,
+    "elapsed_s": 2.89,
+    "routed_correctly": true,
+    "response": {
+      "status": "success",
+      "intent": "faq",
+      "data": "Anda dapat menghubungi tim IT Support untuk melakukan reset password VPN jika akun Anda terkunci.",
+      "metadata": {
+        "route": "rag",
+        "router_method": "llm",
+        "sources": [
+          {
+            "faq_id": 8,
+            "question": "Bagaimana cara reset password VPN perusahaan?",
+            "score": 0.7836
+          },
+          {
+            "faq_id": 9,
+            "question": "Kenapa saya tidak bisa login ke email perusahaan?",
+            "score": 0.6949
+          },
+          {
+            "faq_id": 12,
+            "question": "Bagaimana jika lupa password akun laptop kerja?",
+            "score": 0.6919
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "S3",
+    "category": "Tool call - tiket ada",
+    "query": "Apa status tiket TICKET-0005 saya?",
+    "expected_intent": "ticket_status",
+    "http_status": 200,
+    "elapsed_s": 0.07,
+    "routed_correctly": true,
+    "response": {
+      "status": "success",
+      "intent": "ticket_status",
+      "data": "Tiket TICKET-0005 atas nama Dedi Kurniawan dengan subjek \"Reset password VPN gagal terus\" (kategori Access) saat ini berstatus Diproses. Pembaruan terakhir pada 2026-08-27.",
+      "metadata": {
+        "route": "tool_call:get_ticket_status",
+        "router_method": "rule",
+        "ticket_id": "TICKET-0005",
+        "ticket": {
+          "ticket_id": "TICKET-0005",
+          "employee_name": "Dedi Kurniawan",
+          "category": "Access",
+          "subject": "Reset password VPN gagal terus",
+          "status": "Diproses",
+          "last_update": "2026-08-27"
+        }
+      }
+    }
+  },
+  {
+    "id": "S4",
+    "category": "Tool call - tiket tidak ada",
+    "query": "Tolong cek status tiket TICKET-0042",
+    "expected_intent": "ticket_status",
+    "http_status": 200,
+    "elapsed_s": 0.0,
+    "routed_correctly": true,
+    "response": {
+      "status": "not_found",
+      "intent": "ticket_status",
+      "data": "Tiket TICKET-0042 tidak ditemukan. Pastikan nomor tiket sudah benar atau hubungi tim IT Support untuk bantuan lebih lanjut.",
+      "metadata": {
+        "route": "tool_call:get_ticket_status",
+        "router_method": "rule",
+        "ticket_id": "TICKET-0042",
+        "ticket": null
+      }
+    }
+  },
+  {
+    "id": "S5",
+    "category": "Di luar cakupan",
+    "query": "Coba sebutkan judul tugas akhir yang saya ajukan tahun ini apa?",
+    "expected_intent": "unknown",
+    "http_status": 200,
+    "elapsed_s": 0.44,
+    "routed_correctly": true,
+    "response": {
+      "status": "error",
+      "intent": "unknown",
+      "data": "Maaf, permintaan Anda berada di luar cakupan layanan Helpdesk. Saya dapat membantu menjawab pertanyaan seputar kebijakan HR dan IT perusahaan, atau mengecek status tiket dengan format TICKET-XXXX.",
+      "metadata": {
+        "route": "none",
+        "router_method": "llm"
+      }
+    }
+  },
+  {
+    "id": "X1",
+    "category": "Tambahan - topik HR yang tidak ada di knowledge base",
+    "query": "Berapa uang makan harian untuk karyawan?",
+    "expected_intent": "faq",
+    "http_status": 200,
+    "elapsed_s": 1.81,
+    "routed_correctly": true,
+    "response": {
+      "status": "success",
+      "intent": "faq",
+      "data": "Mohon maaf, informasi mengenai uang makan harian tidak tersedia dalam knowledge base kami. Silakan menghubungi tim HR atau IT Support melalui tiket untuk mendapatkan bantuan lebih lanjut.",
+      "metadata": {
+        "route": "rag",
+        "router_method": "llm",
+        "sources": [
+          {
+            "faq_id": 26,
+            "question": "Berapa jam kerja standar per hari?",
+            "score": 0.6675
+          },
+          {
+            "faq_id": 27,
+            "question": "Apakah ada kebijakan lembur dan kompensasinya?",
+            "score": 0.657
+          },
+          {
+            "faq_id": 23,
+            "question": "Bagaimana cara mengajukan reimbursement biaya kerja?",
+            "score": 0.6506
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "X2",
+    "category": "Tambahan - cek tiket tanpa nomor",
+    "query": "Tiket saya yang kemarin sudah sampai mana prosesnya ya?",
+    "expected_intent": "ticket_status",
+    "http_status": 200,
+    "elapsed_s": 0.42,
+    "routed_correctly": true,
+    "response": {
+      "status": "need_clarification",
+      "intent": "ticket_status",
+      "data": "Nomor tiket tidak disertakan. Mohon sebutkan nomor tiket dengan format TICKET-XXXX, misalnya TICKET-0005.",
+      "metadata": {
+        "route": "tool_call:get_ticket_status",
+        "router_method": "llm",
+        "ticket_id": null,
+        "ticket": null
+      }
+    }
+  },
+  {
+    "id": "X3",
+    "category": "Tambahan - variasi penulisan nomor tiket",
+    "query": "cek progres tiket nomor 11 dong",
+    "expected_intent": "ticket_status",
+    "http_status": 200,
+    "elapsed_s": 0.0,
+    "routed_correctly": true,
+    "response": {
+      "status": "success",
+      "intent": "ticket_status",
+      "data": "Tiket TICKET-0011 atas nama Rudi Hartono dengan subjek \"VPN terputus-putus saat WFH\" (kategori Network) saat ini berstatus Menunggu Persetujuan. Pembaruan terakhir pada 2026-08-25.",
+      "metadata": {
+        "route": "tool_call:get_ticket_status",
+        "router_method": "rule",
+        "ticket_id": "TICKET-0011",
+        "ticket": {
+          "ticket_id": "TICKET-0011",
+          "employee_name": "Rudi Hartono",
+          "category": "Network",
+          "subject": "VPN terputus-putus saat WFH",
+          "status": "Menunggu Persetujuan",
+          "last_update": "2026-08-25"
+        }
+      }
+    }
+  },
+  {
+    "id": "X4",
+    "category": "Tambahan - query kosong",
+    "query": "   ",
+    "expected_intent": "unknown",
+    "http_status": 422,
+    "elapsed_s": 0.0,
+    "routed_correctly": true,
+    "response": {
+      "status": "error",
+      "intent": "unknown",
+      "data": "Query tidak boleh kosong.",
+      "metadata": null
+    }
+  }
+]

@@ -1,0 +1,22 @@
+# Kredensial
+.env
+.env.*
+!.env.example
+
+# Environment dan cache lokal
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# File yang tidak dibutuhkan saat runtime
+.git/
+.gitignore
+tests/
+docs/
+*.ipynb
+README.md
+
+# Catatan: folder data/ sengaja TIDAK dikecualikan karena knowledge base
+# dan mock tiket dibutuhkan aplikasi saat berjalan di dalam container.
